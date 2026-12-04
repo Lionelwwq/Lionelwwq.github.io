@@ -3321,6 +3321,11 @@ article::-webkit-scrollbar-thumb:hover {
     max-width: 68ch;
 }
 .featured-narrative strong { color: var(--text-light); font-weight: 600; }
+/* project highlights under the flagship description (short, three lines) */
+.featured-points { position: relative; z-index: 1; margin: -8px 0 20px; padding-left: 1.1em; max-width: 68ch; display: grid; gap: 6px;
+    font-size: 14px; line-height: 1.6; color: var(--text-subtle); }
+.featured-points strong { color: var(--text-light); font-weight: 600; }
+
 
 /* ---- Case studies ---- */
 /* The page router hides every <article> inside .content-card and shows only the
