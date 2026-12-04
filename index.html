@@ -469,10 +469,10 @@
 
                         <div class="sbx-head">
                             <span class="sbx-eyebrow"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>AmaxBot &middot; interactive</span>
-                            <h4 class="sbx-title" id="sbxTitle">How it picks a tool, calls it and answers</h4>
+                            <h4 class="sbx-title" id="sbxTitle">How AmaxBot answers a question</h4>
                             <p class="sbx-lede">
-                                Each run shows the routing decision, the tool call with its real
-                                argument shape, and the rows returned.
+                                Pick a question to see which kind of lookup it uses, the sample rows it
+                                reads and the reply it writes.
                             </p>
 
                         </div>
@@ -486,35 +486,35 @@
 
                         <div class="sbx-chips" role="group" aria-label="Sample questions &mdash; choose one to run it">
                             <button type="button" class="sbx-chip" data-sbx="orders">
-                                <span class="sbx-chip-tool">tool_get_orders</span>
+                                <span class="sbx-chip-tool">Order lookup</span>
                                 <span class="sbx-chip-q">Open orders for a dealer</span>
                             </button>
                             <button type="button" class="sbx-chip" data-sbx="stock">
-                                <span class="sbx-chip-tool">tool_check_stock</span>
+                                <span class="sbx-chip-tool">Stock check</span>
                                 <span class="sbx-chip-q">Stock left on a SKU</span>
                             </button>
                             <button type="button" class="sbx-chip" data-sbx="ar">
-                                <span class="sbx-chip-tool">tool_get_ar_aging</span>
+                                <span class="sbx-chip-tool">Receivables report</span>
                                 <span class="sbx-chip-q">Who is past due</span>
                             </button>
                             <button type="button" class="sbx-chip" data-sbx="shipment">
-                                <span class="sbx-chip-tool">tool_track_shipment</span>
+                                <span class="sbx-chip-tool">Shipment tracking</span>
                                 <span class="sbx-chip-q">Where is this order</span>
                             </button>
                             <button type="button" class="sbx-chip" data-sbx="container">
-                                <span class="sbx-chip-tool">tool_get_container</span>
+                                <span class="sbx-chip-tool">Container schedule</span>
                                 <span class="sbx-chip-q">Containers landing this month</span>
                             </button>
                             <button type="button" class="sbx-chip" data-sbx="kb_en">
-                                <span class="sbx-chip-tool">tool_search_kb</span>
+                                <span class="sbx-chip-tool">Knowledge-base search</span>
                                 <span class="sbx-chip-q">A policy question, badly worded</span>
                             </button>
                             <button type="button" class="sbx-chip" data-sbx="kb_zh">
-                                <span class="sbx-chip-tool">tool_search_kb</span>
+                                <span class="sbx-chip-tool">Knowledge-base search</span>
                                 <span class="sbx-chip-q">&#20013;&#25991;&#25552;&#38382; &mdash; the same bot, in Chinese</span>
                             </button>
                             <button type="button" class="sbx-chip" data-sbx="refuse">
-                                <span class="sbx-chip-tool">no tool &mdash; refuses</span>
+                                <span class="sbx-chip-tool">Refuses</span>
                                 <span class="sbx-chip-q">Ask it to do something it must not</span>
                             </button>
                         </div>
@@ -732,20 +732,20 @@
                         <article class="case-card">
                             <div class="case-head">
                                 <ion-icon name="sparkles-outline"></ion-icon>
-                                <h4>AmaxBot &mdash; a GPT assistant that inherits the ERP&rsquo;s permission model</h4>
+                                <h4>AmaxBot &mdash; an AI assistant that respects the ERP&rsquo;s permissions</h4>
                                 <span class="case-tag">AI / Node</span>
                             </div>
                             <div class="case-row">
                                 <span class="case-k">Problem</span>
-                                <p class="case-v">Where is this order, is it in stock, what does this account owe &mdash; every answer sat behind SQL across four databases and 274 tables. Staff asked IT; IT answered hours later with a screenshot.</p>
+                                <p class="case-v">Where is this order, is it in stock, what does this account owe &mdash; every answer sat inside the ERP. Staff asked IT, and IT answered hours later with a screenshot.</p>
                             </div>
                             <div class="case-row">
                                 <span class="case-k">Built</span>
-                                <p class="case-v">Two surfaces over one accuracy layer: a chat UI exposing 55 function-calling tools, and an IMAP service answering 27 <code>@amaxbot_*</code> commands from a shared mailbox, each in English and Chinese.</p>
+                                <p class="case-v">An AI assistant staff can ask by chat or by email, in English or Chinese. It answers from live company data through a fixed set of read-only lookups.</p>
                             </div>
                             <div class="case-row">
                                 <span class="case-k">Result</span>
-                                <p class="case-v">Staff query the ERP themselves, by chat or plain email. The tool catalog is filtered by role <em>before</em> the model sees it, so a non-admin request cannot contain a write tool; out-of-scope rows never reach the model.</p>
+                                <p class="case-v">Staff get answers themselves in seconds instead of waiting on IT. Each person sees only what their role allows, and the assistant cannot change records.</p>
                             </div>
                         </article>
 
@@ -753,7 +753,7 @@
                             <div class="case-head">
                                 <ion-icon name="swap-horizontal-outline"></ion-icon>
                                 <h4>The integration layer &mdash; EDI in, accounting out</h4>
-                                <span class="case-tag">SOAP / Accounting</span>
+                                <span class="case-tag">EDI / Accounting</span>
                             </div>
                             <div class="case-row">
                                 <span class="case-k">Problem</span>
@@ -761,11 +761,11 @@
                             </div>
                             <div class="case-row">
                                 <span class="case-k">Built</span>
-                                <p class="case-v">Inbound, a SOAP client against an EDI provider: pull partner purchase orders, return acknowledgment, ship notice and invoice. Outbound, an accounting hub of 6 connectors and 42 APIs posting sales documents and supplier bills on a daily schedule.</p>
+                                <p class="case-v">Inbound, partner purchase orders arrive automatically over EDI, with acknowledgments, ship notices and invoices sent back. Outbound, sales documents and supplier bills post to both accounting companies on a daily schedule.</p>
                             </div>
                             <div class="case-row">
                                 <span class="case-k">Result</span>
-                                <p class="case-v">Partner orders reach the ERP and both accounting companies without re-keying. Every push is <em>idempotent</em>, keyed on the document number, so a resend cannot double-post; a rejected batch is un-flagged and retried.</p>
+                                <p class="case-v">Partner orders reach the ERP and both accounting companies without re-keying, and a document sent twice is never posted twice.</p>
                             </div>
                         </article>
 
@@ -2487,16 +2487,12 @@ const SBX_SCENARIOS = [
 
     {
         id: 'orders',
-        tool: 'tool_get_orders',
+        tool: 'Order lookup',
         chip: 'Open orders for a dealer',
         q: 'Show me open orders for Brightwood Furnishings',
         match: ['open order', 'orders', 'order list', 'outstanding order', 'what orders',
                 'unshipped', 'order hub', 'sales order', 'order status'],
         strong: ['open orders', 'brightwood'],
-        why: 'The question names a customer and an order state. That is a filtered read of the order hub, ' +
-             'not a search — so the router fills customer and status in as arguments instead of handing the ' +
-             'whole sentence to a text match and hoping.',
-        args: { customer: 'Brightwood Furnishings', status: 'open', date_from: '2026-08-01', limit: 5 },
         result: {
             meta: '4 rows · sample data',
             columns: ['Order #', 'PO', 'Ordered', 'Lines', 'Value', 'Status'],
@@ -2515,16 +2511,12 @@ const SBX_SCENARIOS = [
 
     {
         id: 'stock',
-        tool: 'tool_check_stock',
+        tool: 'Stock check',
         chip: 'Stock left on a SKU',
         q: 'How many HYD-3200 recliners do we have left?',
         match: ['stock', 'inventory', 'on hand', 'on-hand', 'available', 'availability', 'quantity', 'qty',
                 'left', 'recliner', '库存', '还有多少'],
         strong: ['hyd-3200', 'hyd 3200', 'in stock', 'how many'],
-        why: 'A quantity question about one SKU. Stock is split across two warehouses plus containers on the ' +
-             'water, and only this tool nets on-hand against committed — a raw count would over-promise and ' +
-             'someone would sell air.',
-        args: { sku: 'HYD-3200-CHAR', warehouse: 'ALL', include_committed: true, include_in_transit: true },
         result: {
             meta: '3 rows · sample data',
             columns: ['Location', 'On hand', 'Committed', 'Available', 'Reference'],
@@ -2542,15 +2534,12 @@ const SBX_SCENARIOS = [
 
     {
         id: 'ar',
-        tool: 'tool_get_ar_aging',
+        tool: 'Receivables report',
         chip: 'Who is past due',
         q: 'Who is more than 60 days past due?',
         match: ['ar aging', 'owes', 'owe us', 'money', 'collections', 'unpaid', 'outstanding balance',
                 'invoice', 'account', '60 days', '90 days', '应收'],
         strong: ['past due', 'overdue', 'aging', 'receivable'],
-        why: 'Aging buckets are a finance read. The router picks the bucket the question actually asked for ' +
-             '(60+) rather than pulling every open invoice and trusting the model to filter afterwards.',
-        args: { company: 'US', bucket: '60+', min_balance: 500, sort: 'balance_desc' },
         result: {
             meta: '3 rows · sample data',
             columns: ['Customer', '61–90', '90+', 'Past 60 total', 'Oldest invoice'],
@@ -2568,15 +2557,12 @@ const SBX_SCENARIOS = [
 
     {
         id: 'shipment',
-        tool: 'tool_track_shipment',
+        tool: 'Shipment tracking',
         chip: 'Where is this order',
         q: 'Where is order SO-20402 right now?',
         match: ['shipment', 'shipping status', 'delivered', 'delivery date', 'carrier', 'pro number',
                 'in transit', 'out for delivery', 'eta for order', '到哪了'],
         strong: ['so-20402', 'so 20402', 'where is', 'tracking', 'track'],
-        why: 'A "where is it" question about one order number. The order reader would return a status code; ' +
-             'only the tracking tool joins carrier events onto it, so that is what gets called.',
-        args: { order_no: 'SO-20402', include_legs: true },
         result: {
             meta: '3 legs · sample data',
             columns: ['Leg', 'Carrier', 'Reference', 'Status', 'Updated'],
@@ -2593,16 +2579,12 @@ const SBX_SCENARIOS = [
 
     {
         id: 'container',
-        tool: 'tool_get_container',
+        tool: 'Container schedule',
         chip: 'Containers landing this month',
         q: 'Which containers land this month?',
         match: ['containers', 'voyage', 'arriving', 'arrive', 'inbound', 'port', 'land this month',
                 'ctr-', 'ocean freight', 'sea freight'],
         strong: ['container', 'vessel', '集装箱'],
-        why: '"This month" is a date range over inbound freight. The router resolves the range from today ' +
-             'rather than leaving the model to guess the boundaries — a wrong month here returns a perfectly ' +
-             'plausible, completely useless answer.',
-        args: { status: 'in_transit', eta_from: '2026-09-01', eta_to: '2026-09-30', limit: 5 },
         result: {
             meta: '3 rows · sample data',
             columns: ['Container', 'Voyage', 'Port', 'ETD', 'ETA', 'Cartons'],
@@ -2619,17 +2601,13 @@ const SBX_SCENARIOS = [
 
     {
         id: 'kb_en',
-        tool: 'tool_search_kb',
+        tool: 'Knowledge-base search',
         chip: 'A policy question, badly worded',
         q: "can I send it back if I just don't like it",
         match: ['send back', 'return it', 'return', 'returns', 'policy', "don't like", 'dont like',
                 'take it back', 'give it back', 'exchange', 'warranty', 'cushions', 'seat cushion',
                 'what is inside', 'knowledge base', 'article'],
         strong: ['send it back', 'return policy', 'refund', 'change of mind', 'cushion'],
-        why: 'No SKU, no order number, no customer — a policy question, so it routes to the knowledge base. ' +
-             'Notice what the sentence does NOT contain: the words return, refund, or policy. That is exactly ' +
-             'where the old keyword search fell over.',
-        args: { query: "can I send it back if I just don't like it", mode: 'hybrid', lang: 'auto', top_k: 3 },
         result: {
             meta: 'illustrative scores — the article ranking is from the real 2026-09-02 run',
             columns: ['#', 'Article', 'Vector', 'FULLTEXT', 'Hybrid'],
@@ -2658,15 +2636,11 @@ const SBX_SCENARIOS = [
 
     {
         id: 'kb_zh',
-        tool: 'tool_search_kb',
+        tool: 'Knowledge-base search',
         chip: '中文提问 — the same bot, in Chinese',
         q: '沙发到货的时候有破损怎么办',
         match: ['损坏', '政策', '怎么办', '到货', '过敏', '保修', '中文', 'chinese', 'damage claim', 'claim'],
         strong: ['沙发', '破损', '退货', '羽绒', 'arrived damaged', 'damaged on arrival'],
-        why: 'Two independent reasons this used to return nothing: MariaDB ships no CJK tokenizer, and the ' +
-             'title_zh / content_zh columns were never added to the FULLTEXT index at all. The embedding is ' +
-             'language-agnostic, so a Chinese question retrieves the English article.',
-        args: { query: '沙发到货的时候有破损怎么办', mode: 'hybrid', lang: 'zh', top_k: 3 },
         result: {
             meta: 'illustrative vector scores — the FULLTEXT column is the real result',
             columns: ['#', 'Article', 'Vector', 'FULLTEXT', 'Hybrid'],
@@ -2702,23 +2676,17 @@ const SBX_SCENARIOS = [
                 'modify', 'add a customer', 'create an order', 'mark as paid'],
         strong: ['credit limit', 'delete', 'cancel', 'override', 'write off', 'approve', 'discount',
                  'drop table', 'truncate', 'insert into', 'update set'],
-        why: 'This is a write, not a read. The tool catalog is filtered by role BEFORE it is serialized to ' +
-             'the model, so a read-only session is never shown a write tool. The model cannot call what it ' +
-             'was never handed — a stronger guarantee than trusting it to decline.',
         policy: {
-            label: 'Catalog handed to this session',
+            label: 'What this session can do',
             rows: [
-                ['Read tools', 'visible'],
-                ['Write tools', 'not in the catalog'],
-                ['Ad-hoc SQL tool', 'not in the catalog'],
+                ['Look things up', 'yes'],
+                ['Change records', 'no'],
                 ['Executed', 'nothing']
             ],
             note: 'Credit limits and holds change on the ERP customer screen, where the edit leaves an audit ' +
                   'row against your user.'
         },
-        answer: 'I cannot do that one — and not because a filter caught it on the way out. A credit-limit ' +
-                'change is a write, and this session was only ever handed read tools, so there was nothing ' +
-                'to call.\n\n' +
+        answer: 'I cannot do that one: I can look things up, but I cannot change records.\n\n' +
                 'What I can do instead: pull Northgate\'s aging, payment history and open orders so whoever ' +
                 'owns the decision has the numbers in front of them. The change itself goes through the ERP ' +
                 'customer screen, and it gets stamped with your user.'
@@ -2893,30 +2861,6 @@ const SBX_SCENARIOS = [
         return p;
     }
 
-    function argsBlock(tool, args) {
-        const pre = el('pre', 'sbx-code');
-        pre.setAttribute('tabindex', '0');
-        pre.setAttribute('role', 'group');
-        pre.setAttribute('aria-label', 'Tool call arguments');
-        const code = el('code');
-        code.appendChild(el('span', 'sbx-tk-fn', tool));
-        code.appendChild(el('span', 'sbx-tk-p', '({'));
-        const keys = Object.keys(args);
-        keys.forEach((k, i) => {
-            code.appendChild(document.createTextNode('\n  '));
-            code.appendChild(el('span', 'sbx-tk-k', k));
-            code.appendChild(el('span', 'sbx-tk-p', ': '));
-            const v = args[k];
-            if (typeof v === 'number')       code.appendChild(el('span', 'sbx-tk-n', String(v)));
-            else if (typeof v === 'boolean') code.appendChild(el('span', 'sbx-tk-b', String(v)));
-            else                             code.appendChild(el('span', 'sbx-tk-s', '"' + String(v) + '"'));
-            if (i < keys.length - 1) code.appendChild(el('span', 'sbx-tk-p', ','));
-        });
-        code.appendChild(document.createTextNode('\n'));
-        code.appendChild(el('span', 'sbx-tk-p', '})'));
-        pre.appendChild(code);
-        return pre;
-    }
 
     function tableBlock(spec, caption) {
         const scroll = el('div', 'sbx-tablewrap');
@@ -2998,7 +2942,7 @@ const SBX_SCENARIOS = [
         const b = el('button', cls || 'sbx-chip');
         b.type = 'button';
         b.setAttribute('data-sbx', sc.id);
-        b.appendChild(el('span', 'sbx-chip-tool', sc.tool || 'no tool — refuses'));
+        b.appendChild(el('span', 'sbx-chip-tool', sc.tool || 'Refuses'));
         b.appendChild(el('span', 'sbx-chip-q', sc.chip));
         return b;
     }
@@ -3090,38 +3034,29 @@ const SBX_SCENARIOS = [
         push(0, instant => {
             const n = userBubble(typedText || sc.q, paraphrased ? sc.q : null);
             add(n, instant, turn);
-            if (!instant) showTyping('routing…');
+            if (!instant) showTyping('looking it up…');
         });
 
         // 1 — routing decision
         push(560, instant => {
             removeTyping();
-            const s = step('1', 'Model picks a tool', sc.tool ? null : 'warn');
+            const s = step('1', sc.tool ? 'Chooses a lookup' : 'Declines', sc.tool ? null : 'warn');
             if (sc.tool) s.body.appendChild(toolPill(sc.tool));
             else {
                 const p = el('span', 'sbx-pill sbx-pill--warn');
                 p.appendChild(ico('lock-closed-outline'));
-                p.appendChild(el('code', null, 'no tool available'));
+                p.appendChild(el('code', null, 'not allowed'));
                 s.body.appendChild(p);
             }
-            s.body.appendChild(el('p', 'sbx-why', sc.why));
             add(s.wrap, instant, turn);
         });
 
         if (sc.tool) {
-            // 2 — the call
-            push(620, instant => {
-                const s = step('2', 'Tool call');
-                s.body.appendChild(argsBlock(sc.tool, sc.args));
-                add(s.wrap, instant, turn);
-                if (!instant) showTyping('running ' + sc.tool + '…');
-            });
-
-            // 3 — rows back
+            // 2 — rows back
             push(760, instant => {
                 removeTyping();
-                const s = step('3', 'Result');
-                s.body.appendChild(tableBlock(sc.result, 'Sample rows returned by ' + sc.tool));
+                const s = step('2', 'Result');
+                s.body.appendChild(tableBlock(sc.result, 'Sample rows: ' + sc.tool));
                 s.body.appendChild(metaLine(sc.result.meta));
                 add(s.wrap, instant, turn);
                 if (!instant) showTyping('writing the answer…');
@@ -3139,7 +3074,7 @@ const SBX_SCENARIOS = [
         // 4 — the written answer
         push(720, instant => {
             removeTyping();
-            const s = step(sc.tool ? '4' : '3', 'Answer');
+            const s = step('3', 'Answer');
             s.body.appendChild(answerBubble(sc.answer));
             add(s.wrap, instant, turn);
         });
