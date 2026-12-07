@@ -1224,7 +1224,7 @@ article::-webkit-scrollbar-thumb:hover {
 /* Showcase grid */
 .showcase-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));   /* two cards a row on computers, one on phones */
     gap: 1.25rem;
     margin-bottom: 1.5rem;
 }
